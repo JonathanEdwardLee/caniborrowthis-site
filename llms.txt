@@ -1,0 +1,16 @@
+# Can I Borrow This
+
+> Free U.S. ZIP-code finder for verified public Libraries of Things, community tool libraries, and library special collections—helping people borrow before they buy.
+
+- Finder Tool: https://caniborrowthis.com/
+- Borrowing Guides Hub: https://caniborrowthis.com/guides/
+- Sitemap: https://caniborrowthis.com/sitemap.xml
+- Built by: Hoopsnake Designs (https://hoopsnakedesigns.com/)
+
+## Evergreen Guides
+- [What Is a Library of Things? How to Borrow Tools, Tech & Gear Free](https://caniborrowthis.com/guides/library-of-things-guide/)
+- [Tool Libraries vs. Renting vs. Buying: When Borrowing Saves Hundreds](https://caniborrowthis.com/guides/tool-libraries-vs-renting-vs-buying/)
+- [20 Surprising Things You Can Borrow for Free at a U.S. Public Library](https://caniborrowthis.com/guides/surprising-things-you-can-borrow-at-your-public-library/)
+
+## 35 Supported Item Categories (Deep-Linkable via `/?item=<name>`)
+3D printer, 3D scanner, air compressor, binoculars, board game, book club kit, circular saw, electricity usage meter, fishing pole, garden tool, guitar, hedge trimmer, home repair tool, jigsaw, kids activity tablet, knitting loom, ladder, laser engraver, mobile hotspot, OBD-II scanner, portable CD player, portable DVD player, power tool, pressure washer, reciprocating saw, sander, science kit, sewing machine, soldering station, telescope, tiller, ukulele, video transfer equipment, vinyl cutter, wet-dry vacuum.

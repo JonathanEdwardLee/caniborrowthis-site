@@ -269,3 +269,49 @@ locateBtn.addEventListener('click', () => {
     { enableHighAccuracy: false, timeout: 10000, maximumAge: 0 },
   );
 });
+
+function selectItemByValue(value, { scrollToForm = false } = {}) {
+  const target = OBJECT_OPTIONS.find(
+    (opt) => opt.value.toLowerCase() === String(value || '').trim().toLowerCase(),
+  );
+  if (!target) return false;
+  objectInput.value = target.value;
+  document.querySelectorAll('[data-pick-item]').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.pickItem.toLowerCase() === target.value.toLowerCase());
+  });
+  if (scrollToForm) {
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  const zip = zipInput.value.trim();
+  if (/^\d{5}$/.test(zip)) {
+    locationMode = 'ZIP';
+    activeZip = zip;
+    runSearch();
+  } else {
+    zipInput.focus();
+  }
+  return true;
+}
+
+document.querySelectorAll('[data-pick-item]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    selectItemByValue(btn.dataset.pickItem, { scrollToForm: !btn.closest('#search-form') });
+  });
+});
+
+// Support deep links from guides & search results: /?item=telescope&zip=65802
+(function applyInitialQueryParams() {
+  const params = new URLSearchParams(window.location.search);
+  const item = params.get('item');
+  const zip = params.get('zip');
+  if (zip && /^\d{5}$/.test(zip.trim())) {
+    zipInput.value = zip.trim();
+    activeZip = zip.trim();
+    locationMode = 'ZIP';
+  }
+  if (item) {
+    selectItemByValue(item, { scrollToForm: false });
+  } else if (activeZip) {
+    runSearch();
+  }
+})();

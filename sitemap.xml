@@ -2,5 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://caniborrowthis.com/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://caniborrowthis.com/guides/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://caniborrowthis.com/guides/library-of-things-guide/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://caniborrowthis.com/guides/tool-libraries-vs-renting-vs-buying/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://caniborrowthis.com/guides/surprising-things-you-can-borrow-at-your-public-library/</loc>
+    <changefreq>monthly</changefreq>
   </url>
 </urlset>

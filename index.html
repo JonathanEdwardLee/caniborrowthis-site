@@ -5,8 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="ZbhXy9475qUe4S8blHG_lYVH73bHf98-3_m3wh6ww24">
   <meta name="cibt-release" content="pass013">
-  <title>Can I Borrow This</title>
+  <title>Can I Borrow This — Find Libraries of Things &amp; Tool Libraries Near You</title>
+  <meta name="description" content="Find verified public libraries, tool libraries, and Libraries of Things near your ZIP code. Borrow telescopes, pressure washers, sewing machines, OBD-II scanners, 3D printers, and more before you buy.">
+  <link rel="canonical" href="https://caniborrowthis.com/">
+  <meta name="theme-color" content="#1f4d36">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Can I Borrow This">
+  <meta property="og:title" content="Can I Borrow This — Find Libraries of Things &amp; Tool Libraries Near You">
+  <meta property="og:description" content="Search 35 reviewed borrowable item categories across U.S. ZIP codes to find tool libraries, public library special collections, and maker spaces near you.">
+  <meta property="og:url" content="https://caniborrowthis.com/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Can I Borrow This — Borrow Before You Buy">
+  <meta name="twitter:description" content="Find verified U.S. tool libraries and Libraries of Things near your ZIP code.">
   <link rel="stylesheet" href="css/styles.css?v=pass013">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Can I Borrow This",
+        "url": "https://caniborrowthis.com/",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free U.S. ZIP-code lookup tool for finding verified tool libraries, Libraries of Things, and public library special collections."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a Library of Things?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Library of Things is a public library or community program that lends non-book items such as tools, telescopes, sewing machines, OBD-II scanners, musical instruments, and electronics—usually free with a library card."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What kinds of items can I borrow from a library or tool library?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Common borrowable items include pressure washers, circular saws, ladders, OBD-II scanners, electricity usage meters, telescopes, sewing machines, guitars, ukuleles, fishing poles, mobile Wi-Fi hotspots, and on-site 3D printers or laser engravers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Can I Borrow This guarantee an item is currently on the shelf?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Can I Borrow This links directly to official library and tool-library catalogs so you can verify live availability, residency rules, and loan terms before you go."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH5G18F3V2"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -17,44 +73,163 @@
 </head>
 <body>
   <div id="cibt-release-marker" hidden data-release="pass013" aria-hidden="true"></div>
+
+  <nav class="top-nav" aria-label="Primary">
+    <div class="top-nav-inner">
+      <a class="brand-link" href="./">Can I Borrow This</a>
+      <div class="nav-links">
+        <a href="#search-form">Finder</a>
+        <a href="#browse-items">35 Items</a>
+        <a href="guides/">Guides</a>
+        <a href="#cibt-explainer">How it works</a>
+      </div>
+    </div>
+  </nav>
+
   <header class="site-header">
+    <p class="eyebrow">U.S. Library of Things &amp; Tool Library Finder</p>
     <h1>Can I Borrow This</h1>
-    <p class="tagline">Find places to check for borrowing.</p>
-    <p class="trust-copy">We link you to libraries and borrowing resources. Check the source for current availability.</p>
+    <p class="tagline">Find places to check for borrowing — before you buy.</p>
+    <p class="trust-copy">We link you to libraries and borrowing resources across the U.S. Check the source for current availability.</p>
+    <div class="stat-pills" aria-label="Coverage highlights">
+      <span class="stat-pill">35 Reviewed Item Categories</span>
+      <span class="stat-pill">National U.S. ZIP Lookup</span>
+      <span class="stat-pill">Official Sources Only</span>
+    </div>
   </header>
 
   <main class="site-main">
     <form id="search-form" class="search-form" novalidate>
-      <div class="field">
-        <label for="object-input">What are you looking for?</label>
-        <select id="object-input" name="object" required></select>
-        <p class="field-hint">Leave All selected to explore nearby borrowing and resource places. Choose one of the 35 reviewed items when you are looking for a specific thing.</p>
-      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="object-input">What are you looking for?</label>
+          <select id="object-input" name="object" required></select>
+          <p class="field-hint">Leave All selected to explore nearby borrowing and resource places. Choose one of the 35 reviewed items when you are looking for a specific thing.</p>
+        </div>
 
-      <div class="field">
-        <label for="zip-input">ZIP code</label>
-        <input
-          id="zip-input"
-          name="zip"
-          type="text"
-          inputmode="numeric"
-          pattern="\d{5}"
-          maxlength="5"
-          autocomplete="postal-code"
-          placeholder="5-digit ZIP"
-          required
-        >
+        <div class="field">
+          <label for="zip-input">ZIP code</label>
+          <input
+            id="zip-input"
+            name="zip"
+            type="text"
+            inputmode="numeric"
+            pattern="\d{5}"
+            maxlength="5"
+            autocomplete="postal-code"
+            placeholder="5-digit ZIP (e.g. 65802)"
+            required
+          >
+        </div>
       </div>
 
       <div class="actions">
         <button type="submit" class="btn btn-primary">Search</button>
         <button type="button" id="locate-btn" class="btn btn-secondary">Use my location</button>
       </div>
+
+      <div class="quick-picks" aria-label="Popular items to borrow">
+        <span class="quick-picks-label">Popular searches:</span>
+        <button type="button" class="chip" data-pick-item="telescope">Telescope</button>
+        <button type="button" class="chip" data-pick-item="pressure washer">Pressure washer</button>
+        <button type="button" class="chip" data-pick-item="sewing machine">Sewing machine</button>
+        <button type="button" class="chip" data-pick-item="OBD-II scanner">OBD-II scanner</button>
+        <button type="button" class="chip" data-pick-item="3D printer">3D printer</button>
+        <button type="button" class="chip" data-pick-item="fishing pole">Fishing pole</button>
+        <button type="button" class="chip" data-pick-item="guitar">Guitar</button>
+        <button type="button" class="chip" data-pick-item="mobile hotspot">Mobile hotspot</button>
+        <button type="button" class="chip" data-pick-item="wet-dry vacuum">Wet-dry vacuum</button>
+      </div>
     </form>
 
     <div id="status-message" class="status-message" hidden role="alert" aria-live="polite"></div>
     <div id="disclaimers" class="disclaimers" hidden></div>
     <section id="results" class="results" aria-live="polite"></section>
+
+    <section id="browse-items" class="content-card" aria-labelledby="browse-heading">
+      <p class="eyebrow">Explore What Libraries Lend</p>
+      <h2 id="browse-heading">35 reviewed items you can search right now</h2>
+      <p class="section-lede">Click any item to load it into the finder above, then enter your 5-digit ZIP code or tap Use my location.</p>
+      <div class="category-grid">
+        <div class="category-box">
+          <h3>Home, Auto &amp; DIY Tools</h3>
+          <div class="chip-list">
+            <button type="button" class="chip" data-pick-item="pressure washer">Pressure washer</button>
+            <button type="button" class="chip" data-pick-item="OBD-II scanner">OBD-II scanner</button>
+            <button type="button" class="chip" data-pick-item="power tool">Power tool</button>
+            <button type="button" class="chip" data-pick-item="circular saw">Circular saw</button>
+            <button type="button" class="chip" data-pick-item="jigsaw">Jigsaw</button>
+            <button type="button" class="chip" data-pick-item="reciprocating saw">Reciprocating saw</button>
+            <button type="button" class="chip" data-pick-item="sander">Sander</button>
+            <button type="button" class="chip" data-pick-item="air compressor">Air compressor</button>
+            <button type="button" class="chip" data-pick-item="ladder">Ladder</button>
+            <button type="button" class="chip" data-pick-item="wet-dry vacuum">Wet-dry vacuum</button>
+            <button type="button" class="chip" data-pick-item="home repair tool">Home repair tool</button>
+            <button type="button" class="chip" data-pick-item="electricity usage meter">Electricity usage meter</button>
+          </div>
+        </div>
+        <div class="category-box">
+          <h3>Yard &amp; Outdoors</h3>
+          <div class="chip-list">
+            <button type="button" class="chip" data-pick-item="garden tool">Garden tool</button>
+            <button type="button" class="chip" data-pick-item="hedge trimmer">Hedge trimmer</button>
+            <button type="button" class="chip" data-pick-item="tiller">Tiller</button>
+            <button type="button" class="chip" data-pick-item="fishing pole">Fishing pole</button>
+            <button type="button" class="chip" data-pick-item="telescope">Telescope</button>
+            <button type="button" class="chip" data-pick-item="binoculars">Binoculars</button>
+          </div>
+        </div>
+        <div class="category-box">
+          <h3>Tech &amp; Maker Lab</h3>
+          <div class="chip-list">
+            <button type="button" class="chip" data-pick-item="3D printer">3D printer</button>
+            <button type="button" class="chip" data-pick-item="3D scanner">3D scanner</button>
+            <button type="button" class="chip" data-pick-item="laser engraver">Laser engraver</button>
+            <button type="button" class="chip" data-pick-item="vinyl cutter">Vinyl cutter</button>
+            <button type="button" class="chip" data-pick-item="soldering station">Soldering station</button>
+            <button type="button" class="chip" data-pick-item="mobile hotspot">Mobile hotspot</button>
+            <button type="button" class="chip" data-pick-item="video transfer equipment">Video transfer equipment</button>
+            <button type="button" class="chip" data-pick-item="portable cd player">Portable CD player</button>
+            <button type="button" class="chip" data-pick-item="portable dvd player">Portable DVD player</button>
+          </div>
+        </div>
+        <div class="category-box">
+          <h3>Crafts, Music &amp; Family</h3>
+          <div class="chip-list">
+            <button type="button" class="chip" data-pick-item="sewing machine">Sewing machine</button>
+            <button type="button" class="chip" data-pick-item="knitting loom">Knitting loom</button>
+            <button type="button" class="chip" data-pick-item="guitar">Guitar</button>
+            <button type="button" class="chip" data-pick-item="ukulele">Ukulele</button>
+            <button type="button" class="chip" data-pick-item="science kit">Science kit</button>
+            <button type="button" class="chip" data-pick-item="board game">Board game</button>
+            <button type="button" class="chip" data-pick-item="book club kit">Book club kit</button>
+            <button type="button" class="chip" data-pick-item="kids activity tablet">Kids activity tablet</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guides-preview" class="content-card" aria-labelledby="guides-heading">
+      <p class="eyebrow">Evergreen Borrowing Guides</p>
+      <h2 id="guides-heading">Learn how to borrow smarter</h2>
+      <div class="guide-cards">
+        <a class="guide-card" href="guides/library-of-things-guide/">
+          <h3>What Is a Library of Things?</h3>
+          <p>How public library special collections work, what you need to check out gear, and how to find one near you.</p>
+          <span class="guide-cta">Read guide →</span>
+        </a>
+        <a class="guide-card" href="guides/tool-libraries-vs-renting-vs-buying/">
+          <h3>Tool Libraries vs. Renting vs. Buying</h3>
+          <p>Real break-even math on one-time DIY projects—when a tool library saves hundreds over hardware store rentals.</p>
+          <span class="guide-cta">Read guide →</span>
+        </a>
+        <a class="guide-card" href="guides/surprising-things-you-can-borrow-at-your-public-library/">
+          <h3>20 Surprising Things You Can Borrow Free</h3>
+          <p>From telescopes and OBD-II car scanners to sewing machines, Wi-Fi hotspots, and VHS-to-digital transfer kits.</p>
+          <span class="guide-cta">Read guide →</span>
+        </a>
+      </div>
+    </section>
 
     <section id="cibt-explainer" class="cibt-explainer" aria-labelledby="explainer-heading">
       <h2 id="explainer-heading">How Can I Borrow This works</h2>
@@ -73,7 +248,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sources linked are authoritative; verify availability directly.</p>
+    <p>Sources linked are authoritative; verify availability directly. · <a href="guides/">All Borrowing Guides</a></p>
     <p class="analytics-disclosure">This site uses Google Analytics to understand how visitors use the site and improve its usefulness. Google may collect information such as device, browser, page-view, and interaction data. Can I Borrow This does not intentionally send your search text, ZIP code, or precise location to Google Analytics.</p>
     <p class="builder-credit">Website built by <a href="https://hoopsnakedesigns.com/" rel="noopener noreferrer">Hoopsnake Designs</a></p>
   </footer>
