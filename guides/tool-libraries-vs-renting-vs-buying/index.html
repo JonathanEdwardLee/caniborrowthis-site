@@ -51,7 +51,110 @@
       <h1>Tool Libraries vs. Hardware Store Rentals vs. Buying: When Borrowing Saves Hundreds</h1>
       <p>The average household power drill is used for less than 15 minutes over its entire lifetime—and specialty tools like garden tillers, pressure washers, and OBD-II scanners are used even less. Yet most homeowners default to buying new or paying steep daily rental fees because they don’t realize a community tool library or public Library of Things is nearby.</p>
 
-      <h2>Typical cost comparison for one-time projects</h2>
+      <section class="callout-box" aria-labelledby="cost-heading">
+        <h2 id="cost-heading">Should I borrow, rent or buy?</h2>
+        <p>Try the pressure washer example or enter local quotes. Count each rental day separately. Use zero for a free library card or a membership you already paid for.</p>
+        <form id="tool-costs">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem">
+            <label>Days needed this year <input name="days" type="number" min="1" max="365" value="2" required></label>
+            <label>Membership ($ per year) <input name="membership" type="number" min="0" step="0.01" value="45" required></label>
+            <label>Borrowing fee ($ per day) <input name="fee" type="number" min="0" step="0.01" value="0" required></label>
+            <label>Rental ($ per day) <input name="rent" type="number" min="0" step="0.01" value="65" required></label>
+            <label>Purchase price ($) <input name="buy" type="number" min="0" step="0.01" value="250" required></label>
+          </div>
+          <p><output aria-live="polite"></output></p>
+        </form>
+        <p>First-year cash costs exclude travel, maintenance and resale. Check loan limits and availability before deciding. <a href="/?item=pressure%20washer">Look for a pressure washer nearby</a>.</p>
+        <style>#tool-costs input{display:block;box-sizing:border-box;width:100%;min-height:44px;padding:.5rem;font:inherit}#tool-costs output{font-weight:700}</style>
+        <script>
+          const form = document.getElementById('tool-costs');
+          function compareCosts() {
+            const out = form.querySelector('output');
+            if (!form.checkValidity()) {
+              out.textContent = 'Enter 1 to 365 whole days and nonnegative prices.';
+              return;
+            }
+            const cents = key => Math.round(form.elements[key].valueAsNumber * 100);
+            const days = form.elements.days.valueAsNumber;
+            const amounts = {Borrow:cents('membership') + days*cents('fee'), Rent:days*cents('rent'), Buy:cents('buy')};
+            const lowest = Math.min(...Object.values(amounts));
+            out.textContent = Object.entries(amounts).map(([label, cost]) =>
+              label + ' 
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Buy New</th>
+            <th>Hardware Rental (1 Day)</th>
+            <th>Tool Library / Public Library</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="../../?item=pressure+washer">Pressure washer</a></td>
+            <td>$180 – $400+</td>
+            <td>$55 – $85</td>
+            <td>$0 (library card) or included in $30–$75/yr tool membership</td>
+          </tr>
+          <tr>
+            <td><a href="../../?item=OBD-II+scanner">OBD-II car scanner</a></td>
+            <td>$40 – $200</td>
+            <td>Rarely rented</td>
+            <td>$0 at many public libraries</td>
+          </tr>
+          <tr>
+            <td><a href="../../?item=tiller">Garden tiller</a></td>
+            <td>$250 – $700+</td>
+            <td>$65 – $110</td>
+            <td>Included in tool library membership</td>
+          </tr>
+          <tr>
+            <td><a href="../../?item=sewing+machine">Sewing machine</a></td>
+            <td>$120 – $350</td>
+            <td>Rarely rented</td>
+            <td>$0 at public Libraries of Things</td>
+          </tr>
+          <tr>
+            <td><a href="../../?item=wet-dry+vacuum">Wet-dry shop vac</a></td>
+            <td>$75 – $180</td>
+            <td>$25 – $45</td>
+            <td>$0 – included in membership</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>How community tool libraries work</h2>
+      <p>Unlike commercial rental counters that charge per tool per day, nonprofit community tool libraries usually charge a sliding-scale annual membership (often $25 to $75 per year, with free or reduced tiers for low-income households). Once you join, you can check out saws, sanders, ladders, clamps, and yard equipment for 7 days at a time—plus you don’t have to store, sharpen, or maintain tools you only need once a year.</p>
+
+      <h2>A simple rule of thumb: Borrow, Rent, or Buy?</h2>
+      <ul>
+        <li><strong>Borrow first</strong> when you need an item 1–3 times a year, want to test a hobby before investing (like a <a href="../../?item=telescope">telescope</a> or <a href="../../?item=guitar">guitar</a>), or live in an apartment with tight storage.</li>
+        <li><strong>Rent commercially</strong> when you need heavy contractor-grade machinery (trenchers, floor sanders, scaffolding) on a strict same-day deadline.</li>
+        <li><strong>Buy</strong> only after you’ve borrowed an item enough times to know the exact features you actually use.</li>
+      </ul>
+
+      <div class="callout-box">
+        <p><strong>See if a tool library or Library of Things serves your ZIP code:</strong></p>
+        <p><a href="../../">Run a free ZIP search on Can I Borrow This →</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sources linked are authoritative; verify availability directly. · <a href="../">All Borrowing Guides</a></p>
+    <p class="builder-credit">Website built by <a href="https://hoopsnakedesigns.com/" rel="noopener noreferrer">Hoopsnake Designs</a></p>
+  </footer>
+</body>
+</html>
+ + (cost/100).toFixed(2) + (cost === lowest ? ' (lowest)' : '')
+            ).join(' · ');
+          }
+          form.addEventListener('input', compareCosts);
+          form.addEventListener('submit', event => event.preventDefault());
+          compareCosts();
+        </script>
+      </section>
+      <h2>Example costs for one-time projects</h2>
       <table class="comparison-table">
         <thead>
           <tr>
