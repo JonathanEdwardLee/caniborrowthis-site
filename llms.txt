@@ -4,6 +4,8 @@
 
 - Finder Tool: https://caniborrowthis.com/
 - Borrowing Guides Hub: https://caniborrowthis.com/guides/
+- About & Contact: https://caniborrowthis.com/about/
+- Privacy Policy: https://caniborrowthis.com/privacy/
 - Sitemap: https://caniborrowthis.com/sitemap.xml
 - Built by: Hoopsnake Designs (https://hoopsnakedesigns.com/)
 
@@ -11,6 +13,7 @@
 - [What Is a Library of Things? How to Borrow Tools, Tech & Gear Free](https://caniborrowthis.com/guides/library-of-things-guide/)
 - [Tool Libraries vs. Renting vs. Buying: When Borrowing Saves Hundreds](https://caniborrowthis.com/guides/tool-libraries-vs-renting-vs-buying/)
 - [20 Surprising Things You Can Borrow for Free at a U.S. Public Library](https://caniborrowthis.com/guides/surprising-things-you-can-borrow-at-your-public-library/)
+- [The Homeowner's Borrow vs. Buy Guide: 12 Tools Ranked by Cost Per Use](https://caniborrowthis.com/guides/homeowners-borrow-vs-buy-guide/)
 
 ## 35 Supported Item Categories (Deep-Linkable via `/?item=<name>`)
 3D printer, 3D scanner, air compressor, binoculars, board game, book club kit, circular saw, electricity usage meter, fishing pole, garden tool, guitar, hedge trimmer, home repair tool, jigsaw, kids activity tablet, knitting loom, ladder, laser engraver, mobile hotspot, OBD-II scanner, portable CD player, portable DVD player, power tool, pressure washer, reciprocating saw, sander, science kit, sewing machine, soldering station, telescope, tiller, ukulele, video transfer equipment, vinyl cutter, wet-dry vacuum.

@@ -265,9 +265,10 @@ describe('P9-07 founder-approved Analytics disclosure', () => {
     assert.match(html, /<p class="analytics-disclosure">/);
   });
 
-  it('does not introduce broader privacy-policy claims', async () => {
+  it('links to privacy page without introducing unsupported legal claims', async () => {
     const html = await readFile(join(root, 'index.html'), 'utf8');
-    assert.doesNotMatch(html, /privacy policy|terms of service|cookie policy|we sell your data/i);
+    assert.match(html, /href="privacy\/"/);
+    assert.doesNotMatch(html, /terms of service|cookie policy|we sell your data/i);
   });
 });
 
