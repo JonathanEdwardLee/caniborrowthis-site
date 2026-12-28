@@ -54,7 +54,14 @@
 
       <section class="callout-box" aria-labelledby="cost-heading">
         <h2 id="cost-heading">Should I borrow, rent or buy?</h2>
-        <p>Try the pressure washer example or enter local quotes. Count each rental day separately. Use zero for a free library card or a membership you already paid for.</p>
+        <p>Pick a common tool preset or enter local quotes. Count each rental day separately. Use zero for a free library card or a membership you already paid for.</p>
+        <div class="calc-presets" role="group" aria-label="Tool cost presets">
+          <button type="button" class="preset-btn is-active" data-item="pressure washer" data-days="2" data-membership="45" data-fee="0" data-rent="65" data-buy="250">Pressure washer</button>
+          <button type="button" class="preset-btn" data-item="tiller" data-days="2" data-membership="45" data-fee="0" data-rent="85" data-buy="399">Garden tiller</button>
+          <button type="button" class="preset-btn" data-item="carpet cleaner" data-days="1" data-membership="45" data-fee="0" data-rent="42" data-buy="219">Carpet cleaner</button>
+          <button type="button" class="preset-btn" data-item="OBD-II scanner" data-days="2" data-membership="0" data-fee="0" data-rent="35" data-buy="95">OBD-II scanner</button>
+          <button type="button" class="preset-btn" data-item="sewing machine" data-days="3" data-membership="0" data-fee="0" data-rent="30" data-buy="190">Sewing machine</button>
+        </div>
         <form id="tool-costs">
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem">
             <label>Days needed this year <input name="days" type="number" min="1" max="365" value="2" required></label>
@@ -65,8 +72,23 @@
           </div>
           <p><output aria-live="polite"></output></p>
         </form>
-        <p>First-year cash costs exclude travel, maintenance and resale. Check loan limits and availability before deciding. <a href="/?item=pressure%20washer">Look for a pressure washer nearby</a>.</p>
-        <style>#tool-costs input{display:block;box-sizing:border-box;width:100%;min-height:44px;padding:.5rem;font:inherit}#tool-costs output{font-weight:700}</style>
+        <div class="calc-finder-handoff">
+          <label for="calc-zip">Optional ZIP code <input id="calc-zip" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="e.g. 72653" autocomplete="postal-code"></label>
+          <a id="calc-finder-link" class="calc-cta" href="/?item=pressure%20washer">Find a pressure washer to borrow nearby →</a>
+        </div>
+        <p class="calc-footnote">First-year cash costs exclude travel, maintenance and resale. Check loan limits and availability before deciding.</p>
+        <style>
+          #tool-costs input, #calc-zip{display:block;box-sizing:border-box;width:100%;min-height:44px;padding:.5rem;font:inherit}
+          #tool-costs output{font-weight:700}
+          .calc-presets{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 1rem}
+          .preset-btn{min-height:40px;padding:.4rem .85rem;border:1px solid #1f4d36;border-radius:999px;background:#fff;color:#1f4d36;font:inherit;font-size:.92rem;cursor:pointer}
+          .preset-btn.is-active,.preset-btn:hover{background:#1f4d36;color:#fff}
+          .calc-finder-handoff{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.75rem;margin:1rem 0 .5rem}
+          .calc-finder-handoff label{flex:0 1 11rem;font-size:.92rem}
+          .calc-cta{display:inline-flex;align-items:center;min-height:44px;padding:.55rem 1.1rem;border-radius:.5rem;background:#1f4d36;color:#fff;font-weight:600;text-decoration:none}
+          .calc-cta:hover{opacity:.92}
+          .calc-footnote{font-size:.9rem;margin-top:.5rem}
+        </style>
         <script>
           const form = document.getElementById('tool-costs');
           function compareCosts() {
@@ -86,6 +108,52 @@
           form.addEventListener('input', compareCosts);
           form.addEventListener('submit', event => event.preventDefault());
           compareCosts();
+        </script>
+        <script>
+          (function () {
+            const costForm = document.getElementById('tool-costs');
+            const zipInput = document.getElementById('calc-zip');
+            const finderLink = document.getElementById('calc-finder-link');
+            const presetButtons = Array.from(document.querySelectorAll('.preset-btn'));
+            let activeItem = 'pressure washer';
+
+            function updateFinderLink() {
+              if (!finderLink) return;
+              const zip = (zipInput?.value || '').replace(/\D/g, '').slice(0, 5);
+              const params = new URLSearchParams({ item: activeItem });
+              if (zip.length === 5) params.set('zip', zip);
+              finderLink.href = '/?' + params.toString();
+              finderLink.textContent = zip.length === 5
+                ? `Find a ${activeItem} near ${zip} →`
+                : `Find a ${activeItem} to borrow nearby →`;
+            }
+
+            presetButtons.forEach((btn) => {
+              btn.addEventListener('click', () => {
+                presetButtons.forEach((b) => b.classList.remove('is-active'));
+                btn.classList.add('is-active');
+                activeItem = btn.dataset.item || 'pressure washer';
+                ['days', 'membership', 'fee', 'rent', 'buy'].forEach((key) => {
+                  if (costForm?.elements[key] && btn.dataset[key] !== undefined) {
+                    costForm.elements[key].value = btn.dataset[key];
+                  }
+                });
+                costForm?.dispatchEvent(new Event('input', { bubbles: true }));
+                updateFinderLink();
+              });
+            });
+
+            zipInput?.addEventListener('input', updateFinderLink);
+            finderLink?.addEventListener('click', () => {
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', 'calculator_to_finder', {
+                  item_name: activeItem,
+                  has_zip: (zipInput?.value || '').replace(/\D/g, '').length === 5,
+                });
+              }
+            });
+            updateFinderLink();
+          })();
         </script>
       </section>
       <h2>Example costs for one-time projects</h2>
