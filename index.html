@@ -8,7 +8,7 @@
   <title>Can I Borrow This — Find Libraries of Things &amp; Tool Libraries Near You</title>
   <meta name="description" content="Find verified public libraries, tool libraries, and Libraries of Things near your ZIP code. Borrow telescopes, pressure washers, sewing machines, OBD-II scanners, 3D printers, and more before you buy.">
   <link rel="canonical" href="https://caniborrowthis.com/">
-  <meta name="theme-color" content="#1f4d36">
+  <meta name="theme-color" content="#1d3a8a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Can I Borrow This">
   <meta property="og:title" content="Can I Borrow This — Find Libraries of Things &amp; Tool Libraries Near You">
@@ -32,9 +32,16 @@
           "https://github.com/JonathanEdwardLee",
           "https://www.linkedin.com/in/thewordjonlee"
         ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mountain Home",
+          "addressRegion": "AR",
+          "addressCountry": "US"
+        },
         "contactPoint": {
           "@type": "ContactPoint",
           "contactType": "customer support",
+          "url": "https://caniborrowthis.com/about/",
           "email": "projects@hoopsnakedesigns.com"
         }
       },
@@ -93,30 +100,117 @@
 
   <nav class="top-nav" aria-label="Primary">
     <div class="top-nav-inner">
-      <a class="brand-link" href="./">Can I Borrow This</a>
+      <a class="brand-link" href="./">
+        <span class="brand-dot" aria-hidden="true">★</span>
+        <span>Can I Borrow This</span>
+      </a>
       <div class="nav-links">
         <a href="#search-form">Finder</a>
         <a href="#browse-items">35 Items</a>
+        <a href="#flagship-libraries">Tool Libraries</a>
         <a href="guides/">Guides</a>
         <a href="about/">About</a>
-        <a href="privacy/">Privacy</a>
+        <a href="about/#contact">Contact</a>
+        <a class="nav-cta" href="#search-form">Search ZIP</a>
       </div>
     </div>
   </nav>
 
-  <header class="site-header">
-    <p class="eyebrow">U.S. Library of Things &amp; Tool Library Finder</p>
-    <h1>Can I Borrow This</h1>
-    <p class="tagline">Find places to check for borrowing — before you buy.</p>
-    <p class="trust-copy">We link you to libraries and borrowing resources across the U.S. Check the source for current availability.</p>
-    <div class="stat-pills" aria-label="Coverage highlights">
-      <span class="stat-pill">35 Reviewed Item Categories</span>
-      <span class="stat-pill">National U.S. ZIP Lookup</span>
-      <span class="stat-pill">Official Sources Only</span>
-    </div>
-  </header>
+  <div class="hero-wave">
+    <header class="site-header">
+      <div class="hero-split">
+        <div>
+          <p class="eyebrow">U.S. Library of Things &amp; Tool Library Finder</p>
+          <h1><span class="highlight-box">Borrow</span> it free before you buy it.</h1>
+          <p class="tagline">Can I Borrow This — Find places to check for borrowing — before you buy.</p>
+          <p class="trust-copy">We link you to libraries and borrowing resources across all 50 states. Check the official source for current availability.</p>
+          <div class="hero-actions">
+            <a class="btn-coral" href="#search-form">Start Your ZIP Search ↓</a>
+            <svg class="hero-squiggle" viewBox="0 0 80 42" fill="none" aria-hidden="true">
+              <path d="M4 12 C22 2, 34 38, 52 24 C62 16, 66 26, 72 34 M64 34 L73 35 L72 26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="stat-pills" aria-label="Coverage highlights">
+            <span class="stat-pill">35 Reviewed Item Categories</span>
+            <span class="stat-pill">National U.S. ZIP Lookup</span>
+            <span class="stat-pill">Official Sources Only</span>
+          </div>
+        </div>
+
+        <div class="tile-cloud" aria-label="Click any popular item to load it into the finder">
+          <button type="button" class="item-tile" data-pick-item="telescope">
+            <span class="item-tile__icon item-tile__icon--sky" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d3a8a" stroke-width="2" stroke-linecap="round"><path d="M3 14l14-7 3 5-14 7z"/><path d="M12 13l-2 8M12 13l4 8"/></svg>
+            </span>
+            <span>Telescope<small>Stargazing · Free</small></span>
+          </button>
+          <button type="button" class="item-tile" data-pick-item="pressure washer">
+            <span class="item-tile__icon item-tile__icon--coral" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d3a8a" stroke-width="2" stroke-linecap="round"><path d="M4 16h10v4H4zM14 17l6-6M18 9l3 3"/><circle cx="7" cy="20" r="1.5"/></svg>
+            </span>
+            <span>Pressure Washer<small>Save $250+ buy</small></span>
+          </button>
+          <button type="button" class="item-tile" data-pick-item="sewing machine">
+            <span class="item-tile__icon item-tile__icon--yellow" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d3a8a" stroke-width="2" stroke-linecap="round"><path d="M4 18h16v2H4zM6 18V8h9a3 3 0 0 1 3 3v7M12 12v3"/></svg>
+            </span>
+            <span>Sewing Machine<small>Crafts &amp; hems</small></span>
+          </button>
+          <button type="button" class="item-tile" data-pick-item="OBD-II scanner">
+            <span class="item-tile__icon item-tile__icon--mint" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d3a8a" stroke-width="2" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 12h6M10 16h4"/></svg>
+            </span>
+            <span>OBD-II Scanner<small>Check engine code</small></span>
+          </button>
+          <button type="button" class="item-tile" data-pick-item="3D printer">
+            <span class="item-tile__icon item-tile__icon--sky" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d3a8a" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M12 9v5M9 16h6"/></svg>
+            </span>
+            <span>3D Printer<small>Maker labs</small></span>
+          </button>
+          <button type="button" class="item-tile" data-pick-item="guitar">
+            <span class="item-tile__icon item-tile__icon--yellow" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d3a8a" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="15" r="5"/><path d="M13 11l7-7M18 4l2 2"/></svg>
+            </span>
+            <span>Guitar &amp; Ukulele<small>Try before buying</small></span>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
 
   <main class="site-main">
+    <section class="feature-strip" aria-label="Key benefits">
+      <div class="feature-box">
+        <span class="feature-box__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </span>
+        <h3>35 Item Categories</h3>
+        <p>Tools, telescopes, sewing machines, car scanners, and maker gear.</p>
+      </div>
+      <div class="feature-box">
+        <span class="feature-box__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7z"/></svg>
+        </span>
+        <h3>Free Library Cards</h3>
+        <p>Most public Libraries of Things lend high-cost items at $0.</p>
+      </div>
+      <div class="feature-box">
+        <span class="feature-box__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
+        <h3>Official Catalogs</h3>
+        <p>Direct links to real municipal, county, and nonprofit tool libraries.</p>
+      </div>
+      <div class="feature-box">
+        <span class="feature-box__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </span>
+        <h3>Skip One-Time Buys</h3>
+        <p>Save $300–$1,200/year on weekend tools that would gather dust.</p>
+      </div>
+    </section>
+
     <form id="search-form" class="search-form" novalidate>
       <div class="form-grid">
         <div class="field">
@@ -163,6 +257,28 @@
     <div id="status-message" class="status-message" hidden role="alert" aria-live="polite"></div>
     <div id="disclaimers" class="disclaimers" hidden></div>
     <section id="results" class="results" aria-live="polite"></section>
+
+    <section class="journey-section" aria-labelledby="journey-heading">
+      <p class="eyebrow">Your Borrowing Journey</p>
+      <h2 id="journey-heading">From weekend project to <span class="highlight-box">$0 checkout</span> in 3 steps</h2>
+      <div class="journey-steps">
+        <div class="journey-step">
+          <span class="journey-step__num">1</span>
+          <h3>Pick an Item &amp; ZIP</h3>
+          <p>Choose from 35 reviewed tools, instruments, or tech kits and enter your 5-digit U.S. ZIP code.</p>
+        </div>
+        <div class="journey-step">
+          <span class="journey-step__num">2</span>
+          <h3>Open Official Catalogs</h3>
+          <p>Jump straight to verified local tool libraries, public library special collections, and maker labs.</p>
+        </div>
+        <div class="journey-step">
+          <span class="journey-step__num">3</span>
+          <h3>Borrow, Build, Return</h3>
+          <p>Reserve with your library card, finish your project without cluttering your garage, and return it for the next neighbor.</p>
+        </div>
+      </div>
+    </section>
 
     <section id="browse-items" class="content-card" aria-labelledby="browse-heading">
       <p class="eyebrow">Explore What Libraries Lend</p>
@@ -227,10 +343,71 @@
       </div>
     </section>
 
+    <section id="flagship-libraries" class="content-card" aria-labelledby="flagship-heading">
+      <p class="eyebrow">Verified National Anchors · Live Official Links</p>
+      <h2 id="flagship-heading">12 Flagship U.S. Tool Libraries &amp; Libraries of Things</h2>
+      <p class="section-lede">Explore some of America&rsquo;s largest, longest-running community tool libraries and public Library of Things collections directly:</p>
+      <div class="flagship-grid">
+        <a class="flagship-card" href="https://www.berkeleypubliclibrary.org/locations/tool-lending-library" target="_blank" rel="noopener noreferrer">
+          <strong>Berkeley Tool Lending Library</strong>
+          <span>Berkeley, CA · Operating since 1979</span>
+        </a>
+        <a class="flagship-card" href="https://denvertoollibrary.org/" target="_blank" rel="noopener noreferrer">
+          <strong>Denver Tool Library</strong>
+          <span>Denver, CO · 7,000+ tools &amp; workshops</span>
+        </a>
+        <a class="flagship-card" href="https://www.chicagotoollibrary.org/" target="_blank" rel="noopener noreferrer">
+          <strong>Chicago Tool Library</strong>
+          <span>Chicago, IL · Pay-what-you-can tools &amp; gear</span>
+        </a>
+        <a class="flagship-card" href="https://www.mntoollibrary.org/" target="_blank" rel="noopener noreferrer">
+          <strong>Minnesota Tool Library</strong>
+          <span>Minneapolis &amp; St. Paul, MN · 2 branches</span>
+        </a>
+        <a class="flagship-card" href="https://seattlereconomy.org/" target="_blank" rel="noopener noreferrer">
+          <strong>Seattle REconomy Tool Libraries</strong>
+          <span>Seattle, WA · West &amp; NE Seattle hubs</span>
+        </a>
+        <a class="flagship-card" href="https://www.septl.org/" target="_blank" rel="noopener noreferrer">
+          <strong>SE Portland Tool Library</strong>
+          <span>Portland, OR · Free neighbor lending</span>
+        </a>
+        <a class="flagship-card" href="https://swptl.org/" target="_blank" rel="noopener noreferrer">
+          <strong>SW Portland Tool Library</strong>
+          <span>Portland, OR · DIY &amp; yard tools</span>
+        </a>
+        <a class="flagship-card" href="https://www.bpl.org/library-of-things/" target="_blank" rel="noopener noreferrer">
+          <strong>Boston Public Library of Things</strong>
+          <span>Boston, MA · Tech, Wi-Fi &amp; kits</span>
+        </a>
+        <a class="flagship-card" href="https://library.austintexas.gov/" target="_blank" rel="noopener noreferrer">
+          <strong>Austin Public Library</strong>
+          <span>Austin, TX · Special collections &amp; tools</span>
+        </a>
+        <a class="flagship-card" href="https://toollibrary.org/" target="_blank" rel="noopener noreferrer">
+          <strong>Station North Tool Library</strong>
+          <span>Baltimore, MD · 3,000+ tools &amp; woodshop</span>
+        </a>
+        <a class="flagship-card" href="https://www.phoenixtoolbank.org/" target="_blank" rel="noopener noreferrer">
+          <strong>Phoenix Community ToolBank</strong>
+          <span>Phoenix, AZ · Nonprofit &amp; civic tool lending</span>
+        </a>
+        <a class="flagship-card" href="https://www.atlantatoolbank.org/" target="_blank" rel="noopener noreferrer">
+          <strong>Atlanta Community ToolBank</strong>
+          <span>Atlanta, GA · Community project lending</span>
+        </a>
+      </div>
+    </section>
+
     <section id="guides-preview" class="content-card" aria-labelledby="guides-heading">
-      <p class="eyebrow">Evergreen Borrowing Guides</p>
+      <p class="eyebrow">Evergreen Borrowing Guides &amp; Lending History</p>
       <h2 id="guides-heading">Learn how to borrow smarter</h2>
       <div class="guide-cards">
+        <a class="guide-card" href="guides/history-of-tool-libraries-and-libraries-of-things/">
+          <h3>50-Year History of Tool Libraries (1976–2026)</h3>
+          <p>Visual timeline infographic tracing how public lending grew from 1976 Columbus &amp; 1979 Berkeley into modern Libraries of Things.</p>
+          <span class="guide-cta">Explore timeline →</span>
+        </a>
         <a class="guide-card" href="guides/library-of-things-guide/">
           <h3>What Is a Library of Things?</h3>
           <p>How public library special collections work, what you need to check out gear, and how to find one near you.</p>
@@ -238,8 +415,8 @@
         </a>
         <a class="guide-card" href="guides/tool-libraries-vs-renting-vs-buying/">
           <h3>Tool Libraries vs. Renting vs. Buying</h3>
-          <p>Real break-even math on one-time DIY projects—when a tool library saves hundreds over hardware store rentals.</p>
-          <span class="guide-cta">Read guide →</span>
+          <p>Interactive cost calculator + real break-even math on one-time DIY projects—when borrowing saves hundreds.</p>
+          <span class="guide-cta">Try calculator →</span>
         </a>
         <a class="guide-card" href="guides/surprising-things-you-can-borrow-at-your-public-library/">
           <h3>20 Surprising Things You Can Borrow Free</h3>
@@ -271,11 +448,37 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sources linked are authoritative; verify availability directly. · <a href="guides/">All Borrowing Guides</a> · <a href="about/">About &amp; Contact</a> · <a href="privacy/">Privacy Policy</a></p>
+    <p>Sources linked are authoritative; verify availability directly. · <a href="guides/">All Borrowing Guides</a> · <a href="about/">About</a> · <a href="about/#contact">Contact</a> · <a href="privacy/">Privacy Policy</a></p>
     <p class="analytics-disclosure">This site uses Google Analytics to understand how visitors use the site and improve its usefulness. Google may collect information such as device, browser, page-view, and interaction data. Can I Borrow This does not intentionally send your search text, ZIP code, or precise location to Google Analytics.</p>
     <p class="builder-credit">Website built by <a href="https://hoopsnakedesigns.com/" rel="noopener noreferrer">Hoopsnake Designs</a></p>
   </footer>
 
+  <script>
+    if (typeof navigator !== "undefined" && navigator.modelContext && typeof navigator.modelContext.registerTool === "function") {
+      try {
+        navigator.modelContext.registerTool({
+          name: "find_borrowable_items",
+          description: "Build a direct Can I Borrow This lookup URL for a borrowable item category and 5-digit U.S. ZIP code.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              item: { type: "string", description: "Item category such as telescope, pressure washer, sewing machine, OBD-II scanner, or 3D printer" },
+              zip: { type: "string", description: "5-digit U.S. ZIP code" }
+            },
+            required: ["zip"]
+          },
+          async execute(args) {
+            const params = new URLSearchParams();
+            if (args && args.item) params.set("item", String(args.item));
+            if (args && args.zip) params.set("zip", String(args.zip));
+            return { url: `https://caniborrowthis.com/?${params.toString()}` };
+          }
+        });
+      } catch {
+        // ignore browsers without full WebMCP runtime
+      }
+    }
+  </script>
   <script type="module" src="js/app.js?v=pass013"></script>
 </body>
 </html>
